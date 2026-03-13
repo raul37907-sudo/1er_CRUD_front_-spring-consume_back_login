@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.omar.login.persistencia.EntityUser;
+import com.omar.login.persistencia.EntityUserLogin;
 import com.omar.login.persistencia.UserRepository;
 import com.omar.login.serviceLogin.ServiceLogin;
 
@@ -31,14 +31,14 @@ public class ServiceLoginImpl implements ServiceLogin {
 
     @Override
     public String validarLogin(String mail, String password) {
-        EntityUser usuario = userRepository.findByMail(mail)  .orElse(null); // ✅ usar la instancia inyectada
+        EntityUserLogin usuario = userRepository.findByMail(mail)  .orElse(null); // ✅ usar la instancia inyectada
               
 
         if (usuario != null && passwordEncoder.matches(password, usuario.getPassword())) {
             // Generar token JWT
             return Jwts.builder()
                     .setSubject(usuario.getMail())
-                    .claim("role", usuario.getRol()) // usar el rol real de BD
+                    .claim("role", usuario.getId_rol()) // usar el rol real de BD
                     .setIssuedAt(new Date())
                     .setExpiration(new Date(System.currentTimeMillis() + 3600000)) // 1 hora
                     .signWith(Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8)))

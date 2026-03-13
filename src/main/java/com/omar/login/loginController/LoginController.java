@@ -1,6 +1,6 @@
 package com.omar.login.loginController;
 
-import com.omar.login.persistencia.LoginRequest;
+import com.omar.login.persistencia.LoginRequestDto;
 import com.omar.login.persistencia.UserRepository;
 
 import io.jsonwebtoken.Jwts;
@@ -46,7 +46,7 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(@RequestBody LoginRequestDto request) {
         try {
             // Autenticar credenciales con Spring Security
             @SuppressWarnings("unused")
@@ -58,7 +58,7 @@ public class LoginController {
                     .setSubject(request.getMail())
                     .claim("role", "ROLE_USER") // aquí puedes usar el rol real de tu BD  
                     .setIssuedAt(new Date())
-                    .setExpiration(new Date(System.currentTimeMillis() + 3600000)) // 1 hora
+                    .setExpiration(new Date(System.currentTimeMillis() + 3_600_000)) // 1 hora
                     .signWith(Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8)))
                     .compact();
 
