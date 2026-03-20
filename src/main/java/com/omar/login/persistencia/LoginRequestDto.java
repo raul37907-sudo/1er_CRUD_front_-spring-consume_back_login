@@ -18,7 +18,7 @@ public class LoginRequestDto {
     private String mail;
 
    @NotBlank
- @Size(min = 4, message = "La contraseña debe tener al menos 6 caracteres")
+ @Size(min = 4, message = "La contraseña debe tener al menos 4 caracteres")
     private String password;
 
    @NotNull

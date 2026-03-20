@@ -52,7 +52,7 @@ public class SecurityConfLogin {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 // rutas públicas y específicas primero
-                .requestMatchers(HttpMethod.GET, "/auth/api/roles/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/auth/api/roles").permitAll()
                 .requestMatchers("/auth/**").permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 // otras rutas públicas si aplica

@@ -30,26 +30,25 @@ public class JwtFilter extends OncePerRequestFilter {
 
     // Rutas que NO deben pasar por el filtro JWT
     private static final String[] EXCLUDE_URLS = { "/auth/login", "/auth/creaNuevoAcceso", "/login", "/css/**",
-            "/js/**", "/favicon.ico", "/WEB-INF/**" };
+            "/js/**", "/favicon.ico", "/WEB-INF/**","/auth/api/roles/**" };
+
     private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        System.out.println("Path:***************** " + request.getRequestURI());///////////////////////////////// para debuggear las
-                                                               ///////////////////////////////// rutas que llegan al
-                                                               ///////////////////////////////// filtro
+        System.out.println("Path:***************** -->" + request.getRequestURI());// para debuggear las rutas que llegan alfiltro
         // Excluir forwards internos (resolución de vistas JSP)
+        String path = request.getRequestURI();
+      
         if (request.getDispatcherType() == DispatcherType.FORWARD) {  
             //Esto evita que el filtro intente validar JWT en forwards internos hacia JSP.Para confirmar, imprime también el tipo de dispatcher:
-            System.out.println("Skipping filter for FORWARD: " + request.getRequestURI());
-           
-
-            return true;
+            System.out.println("Skipping filter for FORWARD:-------------------> " + request.getRequestURI());
+            return true; // no filtrar forwards internos a JSP
         }
-        String path = request.getRequestURI();
+       
         for (String pattern : EXCLUDE_URLS) {
             if (pathMatcher.match(pattern, path)) {
-                return true;
+                return true; // no aplicar filtro JWT
             }
         }
         return false;
@@ -61,17 +60,9 @@ public class JwtFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        String path = request.getServletPath();
+       // String path = request.getServletPath();
 
-        // Ignorar rutas públicas
-     //   if (path.startsWith("/auth/") || path.startsWith("/usuarios/")) { 
-     //  rutas que  dejan pasar todo el filtro , incluso las protegidas , por eso  se comenta esta parte y se agrega la logica de exclusión en el metodo shouldNotFilter() que es el metodo correcto para esto
-
-            if ( path.startsWith("/usuarios/login") || path.startsWith("/auth")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-
+      
         String authHeader = request.getHeader("Authorization"); 
         //  busca  el  token en  el  encabezado Authorization, que es donde el cliente debe enviar el JWT en cada solicitud protegida. El formato esperado 
 

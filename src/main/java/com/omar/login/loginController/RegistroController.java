@@ -28,7 +28,8 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@CrossOrigin(origins = "http://localhost:8082")
+//@CrossOrigin(origins = "http://localhost:8082")
+@CrossOrigin(origins = "http://:192.168.174.1")
 @RestController
 @RequestMapping("/auth")
 public class RegistroController {
@@ -47,7 +48,9 @@ public class RegistroController {
     // Nota: este endpoint quedará en /auth/api/roles
     @GetMapping("/api/roles")
     public List<EntityRol> getRoles() {
+        System.out.println("GET /auth/api/roles called"); // para debuggear que se llama a este endpoint
         return rolRepository.findAll();
+        
     }
 
 
